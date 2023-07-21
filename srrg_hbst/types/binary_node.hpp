@@ -240,7 +240,7 @@ public:
   // ds inner constructors (used for recursive tree building)
 protected:
   // ds only internally called: default for single matchables
-  BinaryNode(PtrType parent_, const uint64_t &depth_,
+  BinaryNode(Node *parent_, const uint64_t &depth_,
              const MatchableVector &matchables_, Descriptor bit_mask_,
              const SplittingStrategy &train_mode_)
       : parent(parent_), _header(depth_), matchables(matchables_),
