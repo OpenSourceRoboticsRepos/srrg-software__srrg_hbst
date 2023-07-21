@@ -60,10 +60,7 @@ public:
   BinaryNode() {}
 
   // ds destructor: recursive destruction of child nodes (risky but readable)
-  virtual ~BinaryNode() {
-    delete left;
-    delete right;
-  }
+  ~BinaryNode() = default;
 
   // ds access
 public:
