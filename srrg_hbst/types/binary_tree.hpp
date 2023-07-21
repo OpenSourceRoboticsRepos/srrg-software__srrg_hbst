@@ -904,11 +904,6 @@ public:
 #ifdef SRRG_MERGE_DESCRIPTORS
     _number_of_merged_matchables_last_training = 0;
 #endif
-
-    // ds recursively delete all nodes
-    delete _root;
-    _root = nullptr;
-
     // ds ownership dependent
     if (delete_matchables_) {
       deleteMatchables();
