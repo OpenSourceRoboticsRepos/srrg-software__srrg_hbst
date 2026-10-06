@@ -1,0 +1,4 @@
+@PACKAGE_INIT@
+set(srrg_hbst_INCLUDE_DIRS "${PACKAGE_PREFIX_DIR}/include/srrg_hbst")
+set(srrg_hbst_LIBRARIES srrg_hbst::srrg_hbst)
+include("${CMAKE_CURRENT_LIST_DIR}/srrg_hbstTargets.cmake")

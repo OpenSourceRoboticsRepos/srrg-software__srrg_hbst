@@ -1,35 +1,36 @@
-cmake_minimum_required(VERSION 3.8)
-project(srrg_hbst)
+cmake_minimum_required(VERSION 3.16)
+project(srrg_hbst VERSION 1.0 LANGUAGES CXX)
 
-find_package(ament_cmake REQUIRED)
-find_package(srrg_cmake_modules REQUIRED)
+# header only
+add_library(srrg_hbst INTERFACE)
+target_include_directories(srrg_hbst INTERFACE
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+  $<INSTALL_INTERFACE:include/srrg_hbst>)
 
-if(BUILD_TESTING)
-  find_package(ament_lint_auto REQUIRED)
-  # the following line skips the linter which checks for copyrights
-  # uncomment the line when a copyright and license is not present in all source files
-  #set(ament_cmake_copyright_FOUND TRUE)
-  # the following line skips cpplint (only works in a git repo)
-  # uncomment the line when this package is not in a git repo
-  #set(ament_cmake_cpplint_FOUND TRUE)
-  ament_lint_auto_find_test_dependencies()
-endif()
+# ---- install ----
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
 
+install(TARGETS srrg_hbst EXPORT srrg_hbstTargets)
 
-include_directories(
-  src
-  )
+install(DIRECTORY srrg_hbst
+  DESTINATION include/srrg_hbst
+  FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
 
-ament_export_include_directories(.)
+install(EXPORT srrg_hbstTargets
+  NAMESPACE   srrg_hbst::
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/srrg_hbst)
 
-ament_package()
+configure_package_config_file(cmake/srrg_hbstConfig.cmake.in
+  ${CMAKE_CURRENT_BINARY_DIR}/srrg_hbstConfig.cmake
+  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/srrg_hbst)
 
-install(
-  DIRECTORY .
-  DESTINATION .)
+write_basic_package_version_file(
+  ${CMAKE_CURRENT_BINARY_DIR}/srrg_hbstConfigVersion.cmake
+  COMPATIBILITY SameMajorVersion
+  ARCH_INDEPENDENT)
 
-install(
-  TARGETS
-  INCLUDES DESTINATION srrg_hbst)
-
-
+install(FILES
+  ${CMAKE_CURRENT_BINARY_DIR}/srrg_hbstConfig.cmake
+  ${CMAKE_CURRENT_BINARY_DIR}/srrg_hbstConfigVersion.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/srrg_hbst)
